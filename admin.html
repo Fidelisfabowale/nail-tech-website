@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - StayStyled.YYC</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --blush-pink: #f4e4e8;
+            --soft-pink: #f5d9df;
+            --rose-gold: #d4a5a5;
+            --deep-rose: #c89b9b;
+            --cream: #faf8f6;
+            --white: #ffffff;
+            --charcoal: #3a3a3a;
+            --gold-accent: #d4af37;
+            --shadow-light: rgba(212, 165, 165, 0.15);
+            --shadow-medium: rgba(212, 165, 165, 0.25);
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--charcoal);
+            background-color: var(--cream);
+            line-height: 1.6;
+            padding: 2rem;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px var(--shadow-light);
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            color: var(--deep-rose);
+        }
+
+        .btn-primary {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, var(--rose-gold), var(--deep-rose));
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px var(--shadow-medium);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px var(--shadow-medium);
+        }
+
+        .btn-secondary {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background: white;
+            color: var(--deep-rose);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            transition: all 0.3s ease;
+            border: 2px solid var(--rose-gold);
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .btn-secondary:hover {
+            background: var(--blush-pink);
+            transform: translateY(-3px);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--blush-pink), var(--soft-pink));
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px var(--shadow-light);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px var(--shadow-medium);
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: var(--deep-rose);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.95rem;
+            color: var(--charcoal);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .section {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px var(--shadow-light);
+            margin-bottom: 2rem;
+        }
+
+        .section h2 {
+            font-size: 2rem;
+            color: var(--deep-rose);
+            margin-bottom: 1.5rem;
+        }
+
+        .data-table {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .data-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .data-table th {
+            background: var(--blush-pink);
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            color: var(--deep-rose);
+            position: sticky;
+            top: 0;
+        }
+
+        .data-table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--blush-pink);
+        }
+
+        .data-table tr:hover {
+            background: var(--cream);
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .status-pending {
+            background: #fff3e0;
+            color: #e65100;
+        }
+
+        .status-approved {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .status-cancelled {
+            background: #ffebee;
+            color: #c62828;
+        }
+
+        .action-btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            margin-right: 0.5rem;
+        }
+
+        .btn-approve {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .btn-approve:hover {
+            background: #2e7d32;
+            color: white;
+        }
+
+        .btn-cancel {
+            background: #ffebee;
+            color: #c62828;
+        }
+
+        .btn-cancel:hover {
+            background: #c62828;
+            color: white;
+        }
+
+        .chart-container {
+            margin: 2rem 0;
+        }
+
+        .revenue-bar {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .bar-label {
+            width: 100px;
+            font-size: 0.9rem;
+            color: var(--charcoal);
+        }
+
+        .bar-fill {
+            flex: 1;
+            height: 30px;
+            background: var(--blush-pink);
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bar-progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--rose-gold), var(--deep-rose));
+            border-radius: 10px;
+            transition: width 1s ease;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 1rem;
+            color: white;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: #999;
+        }
+
+        .empty-state-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .alert {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+
+        .alert h3 {
+            color: #1976d2;
+            margin-bottom: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem;
+            }
+
+            .header {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .data-table {
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div>
+                <h1>💅 StayStyled.YYC Admin</h1>
+                <p style="color: #666; margin-top: 0.5rem;">Dashboard & Booking Management</p>
+            </div>
+            <div>
+                <button onclick="exportData()" class="btn-secondary" style="margin-right: 1rem;">Export CSV</button>
+                <a href="index.html" class="btn-primary">Back to Website</a>
+            </div>
+        </div>
+
+        <!-- Alert for First Time Users -->
+        <div class="alert" id="firstTimeAlert">
+            <h3>👋 Welcome to Your Admin Dashboard!</h3>
+            <p><strong>Quick Tips:</strong></p>
+            <ul style="margin-top: 0.5rem; margin-left: 1.5rem;">
+                <li>Bookings appear here automatically when clients submit the form</li>
+                <li>Click "Approve" or "Cancel" to manage appointments</li>
+                <li>Revenue stats update based on approved bookings</li>
+                <li>Export your data anytime using the CSV button</li>
+                <li><strong>Bookmark this page:</strong> admin.html for easy access!</li>
+            </ul>
+        </div>
+
+        <!-- Revenue Stats -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value" id="todayRevenue">$0</div>
+                <div class="stat-label">Today's Revenue</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="weekRevenue">$0</div>
+                <div class="stat-label">This Week</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="monthRevenue">$0</div>
+                <div class="stat-label">This Month</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="totalBookings">0</div>
+                <div class="stat-label">Total Bookings</div>
+            </div>
+        </div>
+
+        <!-- Revenue Chart -->
+        <div class="section">
+            <h2>📊 Weekly Revenue Breakdown</h2>
+            <div class="chart-container" id="revenueChart">
+                <!-- Chart will be generated by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Appointments Table -->
+        <div class="section">
+            <h2>📅 Appointments</h2>
+            <div class="data-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Client</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Service</th>
+                            <th>Requests</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="appointmentsTable">
+                        <!-- Populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data Storage
+        let appointments = [];
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            loadStoredData();
+            updateDashboard();
+            
+            // Hide first time alert after 10 seconds
+            setTimeout(() => {
+                const alert = document.getElementById('firstTimeAlert');
+                if (alert) {
+                    alert.style.display = 'none';
+                }
+            }, 10000);
+        });
+
+        // Load data from localStorage
+        function loadStoredData() {
+            const stored = localStorage.getItem('stayStyledAppointments');
+            if (stored) {
+                appointments = JSON.parse(stored);
+                console.log('Loaded appointments:', appointments.length);
+            } else {
+                console.log('No appointments found in storage');
+            }
+        }
+
+        // Save data to localStorage
+        function saveData() {
+            localStorage.setItem('stayStyledAppointments', JSON.stringify(appointments));
+            console.log('Saved appointments:', appointments.length);
+        }
+
+        // Update entire dashboard
+        function updateDashboard() {
+            updateStats();
+            loadAppointmentsTable();
+            createRevenueChart();
+        }
+
+        // Update revenue stats
+        function updateStats() {
+            const today = new Date().toDateString();
+            const thisWeekStart = new Date();
+            thisWeekStart.setDate(thisWeekStart.getDate() - thisWeekStart.getDay());
+            const thisMonth = new Date().getMonth();
+
+            // Calculate revenues
+            const todayRevenue = appointments
+                .filter(a => new Date(a.date).toDateString() === today && a.status === 'approved')
+                .reduce((sum, a) => sum + extractPrice(a.service), 0);
+
+            const weekRevenue = appointments
+                .filter(a => {
+                    const date = new Date(a.date);
+                    return date >= thisWeekStart && a.status === 'approved';
+                })
+                .reduce((sum, a) => sum + extractPrice(a.service), 0);
+
+            const monthRevenue = appointments
+                .filter(a => new Date(a.date).getMonth() === thisMonth && a.status === 'approved')
+                .reduce((sum, a) => sum + extractPrice(a.service), 0);
+
+            document.getElementById('todayRevenue').textContent = '$' + todayRevenue;
+            document.getElementById('weekRevenue').textContent = '$' + weekRevenue;
+            document.getElementById('monthRevenue').textContent = '$' + monthRevenue;
+            document.getElementById('totalBookings').textContent = appointments.length;
+        }
+
+        // Extract price from service string
+        function extractPrice(serviceString) {
+            const match = serviceString.match(/\$(\d+)/);
+            return match ? parseInt(match[1]) : 0;
+        }
+
+        // Load appointments table
+        function loadAppointmentsTable() {
+            const tbody = document.getElementById('appointmentsTable');
+            
+            if (appointments.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="9" style="text-align: center; padding: 3rem;">
+                            <div class="empty-state">
+                                <div class="empty-state-icon">📭</div>
+                                <h3>No appointments yet</h3>
+                                <p>Bookings will appear here when clients submit the form on your website.</p>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = appointments
+                .sort((a, b) => new Date(b.date) - new Date(a.date))
+                .map(apt => `
+                    <tr>
+                        <td>${formatDate(apt.date)}</td>
+                        <td>${apt.time}</td>
+                        <td><strong>${apt.name}</strong></td>
+                        <td><a href="mailto:${apt.email}">${apt.email}</a></td>
+                        <td><a href="tel:${apt.phone}">${apt.phone}</a></td>
+                        <td>${apt.service.split(' - ')[0]}</td>
+                        <td>${apt.requests || 'None'}</td>
+                        <td>
+                            <span class="status-badge status-${apt.status}">
+                                ${apt.status.toUpperCase()}
+                            </span>
+                        </td>
+                        <td>
+                            ${apt.status === 'pending' ? `
+                                <button class="action-btn btn-approve" onclick="approveAppointment(${apt.id})">
+                                    ✓ Approve
+                                </button>
+                                <button class="action-btn btn-cancel" onclick="cancelAppointment(${apt.id})">
+                                    ✕ Cancel
+                                </button>
+                            ` : '-'}
+                        </td>
+                    </tr>
+                `).join('');
+        }
+
+        // Format date
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            const options = { month: 'short', day: 'numeric', year: 'numeric' };
+            return date.toLocaleDateString('en-US', options);
+        }
+
+        // Approve appointment
+        function approveAppointment(id) {
+            const apt = appointments.find(a => a.id === id);
+            if (apt) {
+                apt.status = 'approved';
+                saveData();
+                updateDashboard();
+                
+                // Show success message
+                alert(`✓ Appointment approved for ${apt.name} on ${formatDate(apt.date)}`);
+            }
+        }
+
+        // Cancel appointment
+        function cancelAppointment(id) {
+            const apt = appointments.find(a => a.id === id);
+            if (apt && confirm(`Are you sure you want to cancel the appointment for ${apt.name}?`)) {
+                apt.status = 'cancelled';
+                saveData();
+                updateDashboard();
+                
+                // Show success message
+                alert(`✕ Appointment cancelled for ${apt.name}`);
+            }
+        }
+
+        // Create revenue chart
+        function createRevenueChart() {
+            const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+            
+            // Calculate actual revenue per day
+            const today = new Date();
+            const revenues = days.map((day, index) => {
+                const dayOfWeek = (today.getDay() - today.getDay() + index + 1) % 7;
+                const dayRevenue = appointments
+                    .filter(a => {
+                        const aptDate = new Date(a.date);
+                        return aptDate.getDay() === dayOfWeek && a.status === 'approved';
+                    })
+                    .reduce((sum, a) => sum + extractPrice(a.service), 0);
+                return dayRevenue;
+            });
+
+            const maxRevenue = Math.max(...revenues, 100); // Minimum 100 for display
+            const chartHTML = days.map((day, i) => `
+                <div class="revenue-bar">
+                    <div class="bar-label">${day}</div>
+                    <div class="bar-fill">
+                        <div class="bar-progress" style="width: ${revenues[i] > 0 ? (revenues[i] / maxRevenue) * 100 : 2}%">
+                            ${revenues[i] > 0 ? '$' + revenues[i] : ''}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            document.getElementById('revenueChart').innerHTML = chartHTML;
+        }
+
+        // Export data to CSV
+        function exportData() {
+            if (appointments.length === 0) {
+                alert('No appointments to export yet!');
+                return;
+            }
+
+            const csvContent = "data:text/csv;charset=utf-8," 
+                + "Date,Time,Client,Email,Phone,Service,Status,Revenue,Special Requests,Booked At\n"
+                + appointments.map(apt => 
+                    `${apt.date},${apt.time},${apt.name},${apt.email},${apt.phone},"${apt.service}",${apt.status},${extractPrice(apt.service)},"${apt.requests || 'None'}",${apt.bookedAt}`
+                ).join('\n');
+
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement('a');
+            link.setAttribute('href', encodedUri);
+            link.setAttribute('download', `staystyledyyc-bookings-${new Date().toISOString().split('T')[0]}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            alert('✓ Data exported successfully!');
+        }
+
+        // Add test data for demonstration (remove in production)
+        function addTestBooking() {
+            const testBooking = {
+                id: Date.now(),
+                name: 'Test Client',
+                email: 'test@example.com',
+                phone: '403-555-1234',
+                service: 'Nail Art Design - $75+',
+                date: new Date().toISOString().split('T')[0],
+                time: '18:00',
+                requests: 'Test booking - please ignore',
+                status: 'pending',
+                bookedAt: new Date().toISOString()
+            };
+            
+            appointments.push(testBooking);
+            saveData();
+            updateDashboard();
+            alert('Test booking added!');
+        }
+
+        // Keyboard shortcut for adding test data (press Ctrl+T)
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey && e.key === 't') {
+                e.preventDefault();
+                addTestBooking();
+            }
+        });
+    </script>
+</body>
+</html>
